@@ -6,6 +6,25 @@ Seluruh proses komposisi kanvas, sintesis audio, lip-sync, dan encoding **MP4 H.
 
 ---
 
+## Pratinjau Aplikasi (Screenshots)
+
+### Landing Page (`/` — Live Playable 9:16 Canvas)
+![Landing Page Animasi Naltech](./docs/screenshots/01-landing-hero.png)
+
+### Studio 1: Kartun Podcast 9:16 (Editor Skrip & Timeline NLE)
+![Studio Kartun Podcast Skrip dan Timeline NLE](./docs/screenshots/03-studio-podcast-skrip.png)
+
+### Studio 1: Kustomisasi Karakter (6 Preset, 9 Gaya Rambut/Peci/Hijab, Pakaian & Aksesori)
+![Studio Kartun Podcast Kustomisasi Karakter](./docs/screenshots/02-studio-podcast-karakter.png)
+
+### Studio 2: Kinetic Motion Pro (6 Template Editorial, 9:16 / 16:9 / 1:1)
+![Studio Kinetic Motion Pro](./docs/screenshots/04-studio-motion-pro.png)
+
+### Studio 3: Explainer 3D Editorial (Monolith, Timeline & Banding 2 Sisi)
+![Studio Explainer 3D Editorial](./docs/screenshots/05-studio-explainer-3d.png)
+
+---
+
 ## Fitur Utama
 
 ### 1. Studio Kartun Podcast 9:16 Lip-Sync
@@ -66,6 +85,8 @@ Seluruh proses komposisi kanvas, sintesis audio, lip-sync, dan encoding **MP4 H.
 
 ```text
 animasi-naltech/
+├── docs/
+│   └── screenshots/               # Screenshot resmi Landing & 3 Studio untuk README
 ├── public/
 │   ├── _redirects                 # SPA rewrite untuk Cloudflare Pages / Netlify
 │   ├── favicon.svg                # Favicon vektor cadangan
