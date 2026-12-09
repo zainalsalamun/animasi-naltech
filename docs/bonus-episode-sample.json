@@ -1,0 +1,45 @@
+{
+  "title": "Gaji Baru Masuk Sudah Hilang?!",
+  "beats": [
+    {
+      "speaker": "A",
+      "text": "Bro, seriusan gaji baru masuk kemarin sore sekarang tinggal separuh?!",
+      "bubble": "TINGGAL SEPARUH?!",
+      "duration": 3.4,
+      "expressionA": "shock",
+      "expressionB": "sweat",
+      "cutaway": "money",
+      "zoom": 1.07
+    },
+    {
+      "speaker": "B",
+      "text": "Bukan boros Bro, itu namanya investasi kesehatan mental lewat es kopi susu!",
+      "bubble": "INVESTASI KOPI!",
+      "duration": 3.5,
+      "expressionA": "angry",
+      "expressionB": "proud",
+      "cutaway": "coffee",
+      "zoom": 1.04
+    },
+    {
+      "speaker": "A",
+      "text": "Wajar sih, tapi masa sehari beli tiga gelas sambil buka keranjang oren terus?",
+      "bubble": "CHECKOUT TERUS!",
+      "duration": 3.6,
+      "expressionA": "smirk",
+      "expressionB": "shock",
+      "cutaway": "laptop",
+      "zoom": 1.06
+    },
+    {
+      "speaker": "B",
+      "text": "Tenang, mulai besok kita bikin konten harian biar cuan nambah terus!",
+      "bubble": "GAS BIKIN KONTEN!",
+      "duration": 3.4,
+      "expressionA": "laugh",
+      "expressionB": "laugh",
+      "cutaway": "rocket",
+      "zoom": 1.08
+    }
+  ]
+}
