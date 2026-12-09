@@ -187,6 +187,18 @@ for (let i = 1; i <= 20; i++) {
 
 ---
 
+## Agent Skills yang Digunakan
+
+Pengembangan antarmuka, standar aksesibilitas, dan mesin animasi proyek ini memanfaatkan beberapa Agent Skills berikut:
+
+| Skill | Sumber / Cakupan | Peran di Proyek Ini |
+|---|---|---|
+| **Anti-Slop (`antislop`)** | [`miqdadbadjuber/anti-slop`](https://github.com/miqdadbadjuber/anti-slop) (`antislop`, `antislop-ui`, `antislop-copywriting`, `antislop-human`, `antislop-layoutmobile`) | Menyusun `DESIGN.md`, menerapkan struktur 3-zone NLE desk non-template, menghapus pola UI/copy generik (eyebrow pill, blueprint grid, glow orb, tinted alert wash, em dash), mengecek kontras WCAG AA via `contrast-check.py`, reflow responsif 3-state (`1440px`/`768px`/`390px`), dan delivery gate R-35. |
+| **Modern Web Guidance** | Plugin `modern-web-guidance` | Praktik HTML/CSS & Web API modern: native `<dialog>` dengan light-dismiss & `Escape`, semantic landmarks, aksesibilitas keyboard (`:focus-visible`, `prefers-reduced-motion`), serta penggunaan WebCodecs & Web Audio API. |
+| **Referensi Motion & Kartun** | `nalaton-podcast-animator`, `remotion-motion-graphics`, `bang-motion` | Acuan arah gerak dan komposisi kanvas: karakter kartun podcast 9:16 lip-sync, caption sorotan per kata di safe-zone TikTok/Reels, properti cutaway komik, dan prinsip easing non-linear (anti gaya slide PPT). |
+
+---
+
 ## Identitas Visual & Standar Kualitas
 
 Panduan warna resmi Naltech (`#07111F`, `#0A58DE`, `#38C8FF`, `#F5F8FC`), tipografi (`Fraunces`, `Plus Jakarta Sans`, `IBM Plex Mono`), serta verifikasi rasio kontras WCAG AA didokumentasikan lengkap di [DESIGN.md](DESIGN.md).
