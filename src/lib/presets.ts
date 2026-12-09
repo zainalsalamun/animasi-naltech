@@ -100,7 +100,7 @@ export const DEFAULT_MOTION_PROJECT: MotionProject = {
     "Klik Export MP4 dan simpan langsung ke perangkat",
   ],
   oldPrice: "Rp199.000",
-  newPrice: "Rp49.000",
+  newPrice: "Rp29.000",
   musicVibe: "lofi",
 };
 
