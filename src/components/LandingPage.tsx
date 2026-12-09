@@ -433,7 +433,7 @@ export function LandingPage({
               <div className="tier-box pro-box">
                 <span className="tier-label">PRO LIFETIME · SEKALI BAYAR</span>
                 <div className="tier-price-line">
-                  <span className="tier-price">Rp69.000</span>
+                  <span className="tier-price">Rp49.000</span>
                   <span className="tier-strike">Rp199.000</span>
                 </div>
                 <p className="tier-summary">
