@@ -2536,7 +2536,7 @@ export function StudioApp({
           ) : (
             <>
               <p className="modal-sub">
-                Sekali bayar <strong>Rp69.000</strong> (normal Rp199.000) untuk membuka export MP4
+                Sekali bayar <strong>Rp49.000</strong> (normal Rp199.000) untuk membuka export MP4
                 tanpa batas dan menghapus label preview selamanya.
               </p>
 
@@ -2548,16 +2548,16 @@ export function StudioApp({
                   className="btn btn-accent"
                   style={{ flex: 1 }}
                 >
-                  Beli via Lynk.id (Rp69rb)
+                  Beli via Lynk.id (Rp49rb)
                 </a>
                 <a
-                  href="https://clicky.id/zainalsalamun"
+                  href="https://clicky.id/zainalsalamun/animasi-naltech-pro-lifetime-studio-video-kartun-podcast-916-lipsync-motion-pro-3d-di-browser"
                   target="_blank"
                   rel="noreferrer"
                   className="st-btn"
                   style={{ flex: 1, minHeight: 44 }}
                 >
-                  Beli via Clicky.id (Rp69rb)
+                  Beli via Clicky.id (Rp49rb)
                 </a>
               </div>
 
