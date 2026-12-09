@@ -2542,7 +2542,7 @@ export function StudioApp({
 
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <a
-                  href="https://lynk.id/zainalsalamun"
+                  href="https://lynk.id/zainalsalamun/jojlqpok5dyn"
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-accent"
