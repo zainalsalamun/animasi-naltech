@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Menu, Pause, Play, X } from "lucide-react";
+import { Check, Menu, Pause, Play, Volume2, X } from "lucide-react";
 import { getPodcastTotalDuration, renderPodcastFrame } from "../engines/podcastCartoonRenderer";
 import { DEFAULT_BRAND } from "../lib/license";
 import { DEFAULT_PODCAST_PROJECT } from "../lib/presets";
@@ -23,6 +23,15 @@ export function LandingPage({
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const elapsedRef = useRef(0.6);
+  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
+
+  const handleExclusivePlay = (activeKey: string) => {
+    for (const [key, el] of Object.entries(videoRefs.current)) {
+      if (key !== activeKey && el && !el.paused) {
+        el.pause();
+      }
+    }
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -90,6 +99,7 @@ export function LandingPage({
           </div>
 
           <nav className="desktop-nav" aria-label="Navigasi halaman">
+            <a href="#contoh-hasil">Contoh Hasil</a>
             <a href="#fitur-studio">Fitur Studio</a>
             <a href="#spesifikasi">Spesifikasi Render</a>
             <a href="#lisensi">Lisensi</a>
@@ -122,6 +132,9 @@ export function LandingPage({
 
         {mobileMenuOpen && (
           <nav id="mobile-nav-drawer" className="mobile-drawer" aria-label="Navigasi mobile">
+            <a href="#contoh-hasil" onClick={() => setMobileMenuOpen(false)}>
+              Contoh Hasil Asli
+            </a>
             <a href="#fitur-studio" onClick={() => setMobileMenuOpen(false)}>
               Fitur Studio
             </a>
@@ -237,12 +250,156 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* SECTION 2: Flagship Spotlight + Hairline Ledger */}
+        {/* SECTION 2: Real Exported MP4 Showcase Gallery */}
+        <section id="contoh-hasil" className="showcase-section">
+          <div className="container">
+            <div className="section-header-left">
+              <div>
+                <span className="section-index">01 / CONTOH HASIL EXPORT ASLI</span>
+                <h2 className="section-title">Tonton &amp; dengar hasil MP4 asli dari browser</h2>
+              </div>
+              <p className="section-intro">
+                Ketiga klip di bawah ini adalah file <code>.MP4</code> H.264 + Audio AAC 48kHz asli
+                yang dirender langsung dari tombol Export MP4 Animasi · Naltech tanpa aplikasi edit
+                tambahan. Klik putar untuk mendengar musik latar dan efek suaranya.
+              </p>
+            </div>
+
+            <div className="showcase-stage">
+              {/* Left Column: Wide 16:9 Explainer 3D + Direct Proof Strip */}
+              <div className="showcase-wide-col">
+                <article className="demo-card demo-card-wide">
+                  <div className="demo-media-frame demo-frame-16x9">
+                    <video
+                      ref={(el) => {
+                        videoRefs.current.editorial3d = el;
+                      }}
+                      src="/demos/explainer-3d-16x9.mp4"
+                      poster="/demos/explainer-3d-poster.jpg"
+                      width={1280}
+                      height={720}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      onPlay={() => handleExclusivePlay("editorial3d")}
+                      aria-label="Contoh video MP4 asli Explainer 3D Editorial 16:9 bersuara"
+                    />
+                  </div>
+                  <div className="demo-card-body">
+                    <div className="demo-card-meta">
+                      <span className="frame-code">STUDIO 03 · EXPLAINER 3D EDITORIAL</span>
+                      <span className="demo-audio-tag">
+                        <Volume2 size={13} aria-hidden="true" />
+                        16:9 · 11.6d · AAC 48kHz
+                      </span>
+                    </div>
+                    <h3>Panggung Monolith 3D, Timeline Pilar &amp; Banding 2 Sisi</h3>
+                    <p>
+                      Format landscape siap YouTube dan presentasi bisnis lengkap dengan lower-third
+                      otomatis serta audio BGM editorial.
+                    </p>
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      onClick={() => onOpenStudio("editorial3d")}
+                    >
+                      Edit Template 3D di Studio
+                    </button>
+                  </div>
+                </article>
+
+                <div className="showcase-proof-plate">
+                  <div>
+                    <span className="proof-kicker">100% RENDER LOKAL · TANPA WATERMARK DI PRO</span>
+                    <p>
+                      Bukan mockup atau hasil render After Effects. Kamu bisa membuat video dengan
+                      kualitas persis seperti ini langsung dari Chrome, Safari, atau Edge.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-accent"
+                    onClick={() => onOpenStudio("podcast")}
+                  >
+                    Coba Export Gratis
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Column: Twin Vertical 9:16 Reels Showcase */}
+              <div className="showcase-reels-grid">
+                <article className="demo-card demo-card-reel">
+                  <div className="demo-media-frame demo-frame-9x16">
+                    <video
+                      ref={(el) => {
+                        videoRefs.current.podcast = el;
+                      }}
+                      src="/demos/kartun-podcast-9x16.mp4"
+                      poster="/demos/kartun-podcast-poster.jpg"
+                      width={720}
+                      height={1280}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      onPlay={() => handleExclusivePlay("podcast")}
+                      aria-label="Contoh video MP4 asli Kartun Podcast 9:16 Lip-Sync bersuara"
+                    />
+                  </div>
+                  <div className="demo-card-body">
+                    <span className="frame-code">STUDIO 01 · KARTUN PODCAST</span>
+                    <h3>Klip 9:16 Lip-Sync + Properti</h3>
+                    <span className="demo-spec-line">9:16 · 10.5d · Audio AAC 48kHz</span>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-block"
+                      onClick={() => onOpenStudio("podcast")}
+                    >
+                      Edit di Kartun Podcast
+                    </button>
+                  </div>
+                </article>
+
+                <article className="demo-card demo-card-reel">
+                  <div className="demo-media-frame demo-frame-9x16">
+                    <video
+                      ref={(el) => {
+                        videoRefs.current.motion = el;
+                      }}
+                      src="/demos/motion-pro-9x16.mp4"
+                      poster="/demos/motion-pro-poster.jpg"
+                      width={720}
+                      height={1280}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      onPlay={() => handleExclusivePlay("motion")}
+                      aria-label="Contoh video MP4 asli Kinetic Motion Pro 9:16 bersuara"
+                    />
+                  </div>
+                  <div className="demo-card-body">
+                    <span className="frame-code">STUDIO 02 · MOTION PRO</span>
+                    <h3>Promo &amp; Kinetic Editorial</h3>
+                    <span className="demo-spec-line">9:16 · 6.0d · Audio AAC 48kHz</span>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-block"
+                      onClick={() => onOpenStudio("motion")}
+                    >
+                      Edit di Motion Pro
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 3: Flagship Spotlight + Hairline Ledger */}
         <section id="fitur-studio" className="engines-section">
           <div className="container">
             <div className="section-header-left">
               <div>
-                <span className="section-index">01 / FITUR STUDIO</span>
+                <span className="section-index">02 / FITUR STUDIO</span>
                 <h2 className="section-title">Tiga studio berbeda dalam satu ruang kerja</h2>
               </div>
               <p className="section-intro">
@@ -341,7 +498,7 @@ export function LandingPage({
         <section id="spesifikasi" className="arch-section">
           <div className="container arch-grid">
             <div className="arch-copy">
-              <span className="section-index">02 / ARSITEKTUR LOKAL</span>
+              <span className="section-index">03 / ARSITEKTUR LOKAL</span>
               <h2 className="section-title">Kenapa bisa sekali bayar tanpa biaya bulanan?</h2>
               <p>
                 Mayoritas layanan video online menagih biaya langganan karena menyewa GPU cloud
@@ -361,7 +518,7 @@ export function LandingPage({
               </div>
               <div className="spec-row">
                 <dt>AUDIO ENGINE</dt>
-                <dd>OfflineAudioContext 44.1kHz stereo (mixing suara MP3/WAV + BGM + SFX + AAC)</dd>
+                <dd>OfflineAudioContext 48kHz stereo (mixing suara MP3/WAV + BGM + SFX + AAC)</dd>
               </div>
               <div className="spec-row">
                 <dt>RESOLUSI</dt>
@@ -384,7 +541,7 @@ export function LandingPage({
           <div className="container">
             <div className="section-header-left">
               <div>
-                <span className="section-index">03 / LISENSI</span>
+                <span className="section-index">04 / LISENSI</span>
                 <h2 className="section-title">Uji langsung di perangkatmu sebelum membeli</h2>
               </div>
               <p className="section-intro">
@@ -481,6 +638,7 @@ export function LandingPage({
             <a href="https://studio.naltech.web.id/" target="_blank" rel="noreferrer">
               Naltech Studio
             </a>
+            <a href="#contoh-hasil">Contoh Hasil</a>
             <a href="#fitur-studio">Fitur Studio</a>
             <a href="#lisensi">Lisensi Pro</a>
           </div>

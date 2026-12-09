@@ -464,7 +464,158 @@ a {
   background: var(--paper-alt);
 }
 
-/* SECTION 2: Signature Spotlight + Editorial Index (RHYTHM 3, zero copy-paste cards) */
+/* SECTION 2: Real Exported MP4 Showcase Gallery (Asymmetric 16:9 + Twin 9:16 Stage) */
+.showcase-section {
+  padding: 72px 0;
+  background: var(--paper-alt);
+  border-bottom: 1px solid var(--rule);
+}
+
+.showcase-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.showcase-wide-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.showcase-reels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  min-width: 0;
+}
+
+.demo-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.demo-media-frame {
+  background: var(--ink);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid #1e3454;
+}
+
+.demo-media-frame video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--ink);
+}
+
+.demo-frame-16x9 video {
+  aspect-ratio: 16 / 9;
+}
+
+.demo-frame-9x16 video {
+  aspect-ratio: 9 / 16;
+}
+
+.demo-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.demo-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.demo-card-meta .frame-code {
+  margin-bottom: 0;
+}
+
+.demo-audio-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.demo-card-body h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ink);
+}
+
+.demo-card-reel .demo-card-body h3 {
+  font-size: 17px;
+}
+
+.demo-card-body p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.demo-spec-line {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.showcase-proof-plate {
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--r-lg);
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.proof-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--st-amber);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.showcase-proof-plate p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.showcase-proof-plate .btn {
+  flex-shrink: 0;
+}
+
+/* SECTION 3: Signature Spotlight + Editorial Index (RHYTHM 3, zero copy-paste cards) */
 .engines-section {
   padding: 76px 0;
   border-bottom: 1px solid var(--rule);
@@ -1762,6 +1913,7 @@ dialog.nal-modal::backdrop {
   }
 
   .section-header-left,
+  .showcase-stage,
   .flagship-spread,
   .arch-grid {
     grid-template-columns: 1fr;
@@ -1843,10 +1995,26 @@ dialog.nal-modal::backdrop {
     margin: 0 auto;
   }
 
+  .showcase-section,
   .engines-section,
   .arch-section,
   .pricing-section {
     padding: 48px 0;
+  }
+
+  .showcase-proof-plate {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+  }
+
+  .showcase-reels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .demo-card {
+    padding: 14px;
   }
 
   .flagship-spread,
@@ -1931,6 +2099,13 @@ dialog.nal-modal::backdrop {
 
   .dock-mode-note {
     display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .showcase-reels-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 
